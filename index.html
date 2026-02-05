@@ -2,46 +2,62 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Valentine Letter</title>
+    <title>Be My Penguin?</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <!-- Envelope Screen -->
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="blue.mp4" type="video/mp4">
+    </video>
+
+    <audio id="bg-music" loop>
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
     <div id="envelope-container">
       <img src="envelope.png" alt="Envelope" id="envelope" />
-      <p>♡ Letter for Mikael Persson ♡</p>
-      <p>💨The Fart Machine💨</p>
+      <h1 class="main-title">♡ Letter for Mikael Persson ♡</h1>
+      <p class="sub-title">💨 The Fart Machine 💨</p>
     </div>
 
-    <!-- Letter Screen -->
     <div id="letter-container">
       <div class="letter-window">
-        <h1 id="letter-title">Will you be my Penguin for life?</h1>
-
+        <h1 id="letter-title">Will You Be My Penguin For Life?</h1>
         <img src="penguin with big heart.gif" class="cat" id="letter-cat" />
-
+        
         <div class="buttons" id="letter-buttons">
           <img src="yes.png" class="btn yes-btn" alt="Yes" />
-
-          <div class="no-wrapper">
-            <img src="no.png" class="btn no-btn" alt="No" />
-          </div>
+          <img src="no.png" class="btn no-btn" id="no-button" alt="No" />
         </div>
 
-        <p id="final-text" class="final-text" style="display: none">
-          <strong>Penguin Date:</strong> On Feb 13 At Home But Dress Fancy! at 7pm.
-        </p>
+        <div id="final-text" class="final-text" style="display: none">
+          <strong>Official Penguin Date Night:</strong><br>
+          Feb 13 | At Home | Dress Fancy! | 7pm
+          <br>
+          <button id="special-letter-btn" class="last-btn">Open Special Letter 💌</button>
+        </div>
       </div>
     </div>
+
+    <div id="special-letter-screen" class="overlay" style="display: none;">
+        <div class="letter-paper">
+            <button id="close-letter">X</button>
+           <h2>Hey My Penguin (But Also My Fart Machine),</h2>
+           <div class="letter-content">
+                <p>You said yes… which means my master plan worked 😌❤️</p>
+                <p>I have no idea how coding works. I probably broke at least 12 things making this.</p>
+                <p>And yes… Google and pure love carried me through 😅 I’m just the chaotic penguin who gives you random rocks everywhere we go 🪨 but somehow you still decided to marry me… and honestly that says a lot about your bravery.</p>
+                <p>We’ve built our own weird little world together, laughing at nothing, surviving life’s chaos, blaming each other for suspicious farts 💨, and turning ordinary moments into memories that feel like home.</p>
+                <p>You’re my best friend, my safe place, my favorite human to be ridiculous with, and the only person I want to keep collecting rocks and memories with for the rest of my life.</p>
+                <p>Thank you for loving me, choosing me, and waddling through life with me. Chaos, laughter, weirdness, and all ❤️</p>
+                <p><strong>Forever your penguin,<br>Aphinya 🐧❤️</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

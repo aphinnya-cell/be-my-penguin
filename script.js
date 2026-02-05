@@ -1,72 +1,66 @@
-// Elements
-const envelope = document.getElementById("envelope-container");
-const letter = document.getElementById("letter-container");
-const noBtn = document.querySelector(".no-btn");
-const yesBtn = document.querySelector(".btn[alt='Yes']");
+document.addEventListener("DOMContentLoaded", () => {
+    const envelope = document.getElementById('envelope');
+    const envelopeContainer = document.getElementById('envelope-container');
+    const letterContainer = document.getElementById('letter-container');
+    const music = document.getElementById('bg-music');
+    const yesBtn = document.querySelector('.yes-btn');
+    const noBtn = document.getElementById('no-button');
+    const windowEl = document.querySelector('.letter-window');
+    const specialBtn = document.getElementById('special-letter-btn');
+    const specialScreen = document.getElementById('special-letter-screen');
 
-const title = document.getElementById("letter-title");
-const catImg = document.getElementById("letter-cat");
-const buttons = document.getElementById("letter-buttons");
-const finalText = document.getElementById("final-text");
+    // 1. Open Envelope
+    envelope.addEventListener('click', () => {
+        music.play().catch(e => console.log("Audio play blocked"));
+        envelopeContainer.style.display = 'none';
+        letterContainer.style.display = 'flex';
+        setTimeout(() => { windowEl.style.opacity = "1"; }, 50);
+    });
 
-// Click Envelope
+    // 2. No Button Chase
+    noBtn.addEventListener('mouseover', () => {
+        const x = Math.random() * (window.innerWidth - 150);
+        const y = Math.random() * (window.innerHeight - 150);
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    });
 
-envelope.addEventListener("click", () => {
-    envelope.style.display = "none";
-    letter.style.display = "flex";
+    // 3. Yes Button Success
+    yesBtn.addEventListener('click', () => {
+        windowEl.style.backgroundImage = "none";
+        document.getElementById('letter-buttons').style.display = 'none';
+        document.getElementById('letter-cat').src = "happy P.gif";
+        document.getElementById('letter-title').innerText = "That's Real Love Penguin, One Rock At A Time❤️";
+        document.getElementById('final-text').style.display = 'block';
+    });
 
-    setTimeout( () => {
-        document.querySelector(".letter-window").classList.add("open");
-    },50);
-});
+    // 4. CONTINUOUS RAIN OF HEARTS
+    specialBtn.addEventListener('click', () => {
+        specialScreen.style.display = 'flex';
+        
+        const end = Date.now() + (25 * 1000); // Rain for 25 seconds
 
-// Logic to move the NO btn
+        (function frame() {
+          confetti({
+            particleCount: 2,
+            angle: 90,
+            spread: 360,
+            origin: { x: Math.random(), y: -0.2 },
+            colors: ['#ff4d6d', '#ff0000', '#ffffff'],
+            shapes: ['heart'],
+            gravity: 0.4,
+            scalar: Math.random() * (1.5 - 0.5) + 0.5,
+            ticks: 200
+          });
 
-noBtn.addEventListener("mouseover", () => {
-    const min = 200;
-    const max = 200;
+          if (Date.now() < end) {
+            requestAnimationFrame(frame);
+          }
+        }());
+    });
 
-    const distance = Math.random() * (max - min) + min;
-    const angle = Math.random() * Math.PI * 2;
-
-    const moveX = Math.cos(angle) * distance;
-    const moveY = Math.sin(angle) * distance;
-
-    noBtn.style.transition = "transform 0.3s ease";
-    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
-});
-
-// Logic to make YES btn to grow
-
-// let yesScale = 1;
-
-// yesBtn.style.position = "relative"
-// yesBtn.style.transformOrigin = "center center";
-// yesBtn.style.transition = "transform 0.3s ease";
-
-// noBtn.addEventListener("click", () => {
-//     yesScale += 2;
-
-//     if (yesBtn.style.position !== "fixed") {
-//         yesBtn.style.position = "fixed";
-//         yesBtn.style.top = "50%";
-//         yesBtn.style.left = "50%";
-//         yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
-//     }else{
-//         yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
-//     }
-// });
-
-// YES is clicked
-
-yesBtn.addEventListener("click", () => {
-    title.textContent = "That's real love!";
-
-    catImg.src = "happy P.gif";
-
-    document.querySelector(".letter-window").classList.add("final");
-
-    buttons.style.display = "none";
-
-    finalText.style.display = "block";
+    document.getElementById('close-letter').addEventListener('click', () => {
+        specialScreen.style.display = 'none';
+    });
 });
